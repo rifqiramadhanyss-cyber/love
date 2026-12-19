@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff8fb">
+<title>Surat Kecil untuk Om Jowal 🤍</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#f2c5d7;--pink2:#ffeaf2;--rose:#c987a5;
+  --lav:#e8e0f8;--ink:#806b79;--muted:#a995a1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"DM Sans",sans-serif;color:var(--ink);
+  background:linear-gradient(180deg,#fff 0%,#fff8fb 48%,#fff 100%);
+  overflow-x:hidden;
+}
+button{font:inherit}
+#intro{
+  min-height:100svh;display:flex;align-items:center;justify-content:center;
+  padding:28px 18px;position:relative;overflow:hidden;text-align:center;
+  background:
+    radial-gradient(circle at 15% 20%,#ffe8f1 0,transparent 32%),
+    radial-gradient(circle at 85% 80%,#eee8ff 0,transparent 35%),#fff;
+}
+.glow{position:absolute;width:230px;height:230px;border-radius:50%;filter:blur(65px);opacity:.48;pointer-events:none}
+.glow.a{background:#f5c9dc;top:-90px;left:-80px}
+.glow.b{background:#ded2f4;bottom:-90px;right:-80px}
+.intro-inner{position:relative;z-index:2;width:min(100%,520px)}
+.eyebrow{font-size:10px;letter-spacing:3px;color:#bd91a7;text-transform:uppercase}
+.intro-title{font:italic clamp(35px,9vw,56px)/1.15 "Playfair Display",serif;color:#c98eaa;margin:18px 0 10px}
+.intro-copy{font-size:13px;line-height:1.9;color:#a18e99;max-width:360px;margin:0 auto}
+.envelope-wrap{margin:38px auto 22px;position:relative;width:210px;height:145px;cursor:pointer;perspective:700px}
+.envelope{
+  position:absolute;inset:0;border-radius:12px;
+  background:linear-gradient(145deg,#f8dce7,#edc4d6);
+  box-shadow:0 18px 40px #d6a9bd55;overflow:visible;
+}
+.envelope:before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent 49.5%,#e8b9cd 50%) left/50% 100% no-repeat,
+             linear-gradient(225deg,transparent 49.5%,#f0cbd9 50%) right/50% 100% no-repeat;
+  border-radius:12px;z-index:2;
+}
+.flap{
+  position:absolute;left:0;top:0;width:0;height:0;z-index:4;
+  border-left:105px solid transparent;border-right:105px solid transparent;
+  border-top:83px solid #e5b2c7;transform-origin:top;transition:transform .65s ease;
+  filter:drop-shadow(0 3px 2px #c995aa33);
+}
+.letter-peek{
+  position:absolute;left:15px;right:15px;top:9px;height:116px;
+  border-radius:8px;background:#fffdfd;z-index:1;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  color:#c58ba5;transition:transform .7s ease;
+}
+.letter-peek span{font-size:29px}
+.letter-peek small{font:italic 15px "Playfair Display",serif;margin-top:4px}
+.seal{
+  position:absolute;z-index:5;left:50%;top:57px;transform:translateX(-50%);
+  width:43px;height:43px;border-radius:50%;background:#fff7fa;
+  display:grid;place-items:center;font-size:22px;box-shadow:0 4px 12px #bd8ba333;
+  transition:.4s;
+}
+.envelope.open .flap{transform:rotateX(180deg);z-index:0}
+.envelope.open .letter-peek{transform:translateY(-78px);z-index:3}
+.envelope.open .seal{opacity:0;transform:translateX(-50%) scale(.3)}
+.tap-hint{font-size:11px;color:#b493a4;letter-spacing:1px;margin-top:10px}
+.tap-hint b{color:#c782a1}
+#openBtn{
+  border:0;background:linear-gradient(110deg,#eebfd2,#d8c9f0);
+  color:white;padding:13px 24px;border-radius:30px;font-weight:700;
+  font-size:12px;box-shadow:0 9px 24px #d7b5ca55;cursor:pointer;
+  transition:.25s;margin-top:15px;
+}
+#openBtn:active{transform:scale(.96)}
+#main{display:none}
+#main.show{display:block;animation:appear .9s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+#heartCelebration{
+  position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden;
+}
+.burst-heart{position:absolute;bottom:10%;left:50%;animation:burst 2.4s ease-out forwards;opacity:0}
+@keyframes burst{
+  0%{transform:translate(-50%,0) scale(.3) rotate(0);opacity:0}
+  12%{opacity:1}
+  100%{transform:translate(calc(-50% + var(--x)),var(--y)) scale(var(--s)) rotate(var(--r));opacity:0}
+}
+.float-heart{position:fixed;top:-35px;z-index:3;pointer-events:none;animation:fall linear forwards;opacity:.8}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+.name-section{padding:68px 18px 54px;text-align:center;position:relative;overflow:hidden}
+.kicker{font-size:10px;letter-spacing:3px;color:#bf92a8}
+.names{
+  max-width:440px;margin:22px auto 0;padding:32px 20px;
+  border:1px solid #f1dce6;border-radius:28px;
+  background:linear-gradient(145deg,#fff,#fff5f9);
+  box-shadow:0 18px 55px #dfbfd022;position:relative;
+}
+.names:before,.names:after{content:"✧";position:absolute;color:#dfb5c9;font-size:24px}
+.names:before{top:13px;left:18px}.names:after{bottom:13px;right:18px}
+.names .small{font-size:10px;letter-spacing:3px;color:#b99aaa}
+.names h1{font:italic clamp(31px,8vw,43px) "Playfair Display",serif;color:#c98eaa;margin:12px 0}
+.names .amp{font:italic 26px "Playfair Display",serif;color:#c7b2df}
+.names .tagline{font-size:11px;color:#a994a1;margin-top:12px}
+section.content{padding:45px 18px 70px;text-align:center}
+.section-title{font:italic clamp(29px,7vw,40px) "Playfair Display",serif;color:#c98eaa;margin-bottom:10px}
+.section-sub{font-size:12px;color:#a995a1;line-height:1.8;margin:0 auto 28px;max-width:360px}
+.read-card{
+  width:min(100%,620px);margin:auto;padding:28px 23px;text-align:left;
+  border:1px solid #f0dfe7;border-radius:25px;background:#ffffffd9;
+  box-shadow:0 14px 45px #d9b9ca20;line-height:2;font-size:13px;
+}
+.read-card p+p{margin-top:15px}
+.read-card .salute{font:italic 23px "Playfair Display",serif;color:#c78da7;margin-bottom:13px}
+.read-card strong{color:#c481a0}
+.nudge{
+  width:min(100%,620px);margin:22px auto 0;padding:17px 18px;
+  border-radius:18px;background:#fff0f6;border:1px dashed #e9c5d5;
+  font-size:12px;line-height:1.8;color:#a77f93;
+}
+.nudge span{font-size:19px;display:block;margin-bottom:5px}
+.mini-grid{width:min(100%,760px);margin:28px auto 0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.mini{
+  padding:20px 13px;border:1px solid #f1e1e9;border-radius:20px;
+  background:linear-gradient(145deg,#fff,#fff7fa);font-size:12px;line-height:1.8;
+}
+.mini b{display:block;color:#c58ba5;font-size:13px;margin:7px 0}
+.mini .emoji{font-size:25px}
+.finish{padding:65px 18px 85px;text-align:center;background:radial-gradient(circle at center,#fff0f6,transparent 70%)}
+.finish h2{font:italic clamp(34px,8vw,53px) "Playfair Display",serif;color:#c98eaa;line-height:1.25}
+.finish p{font-size:12px;line-height:2;margin:17px auto 25px;max-width:350px;color:#a18d99}
+#finalMsg{display:none;color:#c17f9e;font:italic 20px "Playfair Display",serif;margin-top:20px}
+footer{text-align:center;padding:25px 12px 32px;color:#b99aaa;font-size:10px;letter-spacing:1px}
+@media(min-width:650px){.mini-grid{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <div class="glow a"></div><div class="glow b"></div>
+  <div class="intro-inner">
+    <div class="eyebrow">✧ a little letter, made with love ✧</div>
+    <h1 class="intro-title">Ada surat kecil<br>untuk Om...</h1>
+    <p class="intro-copy">Sebelum lanjut, Om harus buka surat dari seseorang yang punya pesan manis buat Om. 🤍</p>
+
+    <div class="envelope-wrap" id="envelopeWrap" role="button" tabindex="0" aria-label="Buka surat cinta" onclick="openLoveLetter()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLoveLetter()}">
+      <div class="envelope" id="envelope">
+        <div class="letter-peek"><span>💌</span><small>For Om Jowal</small></div>
+        <div class="flap"></div>
+        <div class="seal">🤍</div>
+      </div>
+    </div>
+    <div class="tap-hint">KETUK <b>LOVE 🤍</b> DI BAWAH INI, OM!</div>
+    <button id="openBtn" onclick="openLoveLetter()">BUKA SURAT CINTA ♡</button>
+  </div>
+</div>
+
+<div id="heartCelebration"></div>
+
+<main id="main">
+  <div class="name-section">
+    <div class="kicker">✦ THIS LITTLE PAGE BELONGS TO ✦</div>
+    <div class="names">
+      <div class="small">A SPECIAL LITTLE WORLD</div>
+      <h1>Om Jowal</h1>
+      <div class="amp">🤍 &amp; 🤍</div>
+      <h1>Ade Iqi</h1>
+      <div class="tagline">two boys, one sweet little story ♡</div>
+    </div>
+  </div>
+
+  <section class="content">
+    <h2 class="section-title">Om, baca sampai habis ya...</h2>
+    <p class="section-sub">Jangan langsung di-scroll cepat-cepat. Ade sudah nyiapin pesan ini khusus buat Om. Hehe. 🥺</p>
+
+    <article class="read-card">
+      <div class="salute">Dear Om Jowal, 🤍</div>
+      <p>Hai Om! Kalau Om sudah sampai di sini, berarti surat kecil dari Ade berhasil dibuka. Sekarang Ade mau ngomong sedikit, jadi Om bacanya pelan-pelan ya. Jangan cuma lihat-lihat desainnya. 🤭</p>
+      <p>Ade mungkin nggak selalu bisa merangkai kata yang indah, tapi Ade mau Om tahu kalau kehadiran Om itu berarti. Ada rasa senang tersendiri saat bisa ngobrol, bercanda, dan berbagi cerita sama Om.</p>
+      <p>Ade nggak berharap semuanya harus selalu sempurna. Ade cuma ingin kita bisa saling memahami, saling menghargai, dan tetap jadi diri sendiri. Kalau ada hari yang berat, semoga kita bisa saling menguatkan, bukan saling menjauh.</p>
+      <p>Terima kasih sudah jadi Om Jowal yang Ade kenal. Semoga Om selalu punya banyak alasan buat tersenyum, merasa dihargai, dan bahagia. Jangan lupa jaga diri, jangan terlalu keras sama diri sendiri, dan jangan lupa istirahat.</p>
+      <p><strong>Intinya, Ade sayang Om Jowal. Banyak-banyak. 🤍🩷</strong></p>
+      <p style="text-align:right;color:#c58ba5;font:italic 20px 'Playfair Display',serif">— dari Ade Iqi ♡</p>
+    </article>
+
+    <div class="nudge">
+      <span>👉🏻🥺👈🏻</span>
+      Om masih baca, kan? Jangan bosan dulu donggg. Di bawah masih ada beberapa pesan kecil dari Ade. Lanjut sedikit lagi, ya! 🤍
+    </div>
+  </section>
+
+  <section class="content" style="padding-top:15px">
+    <h2 class="section-title">Sedikit alasan dari Ade ♡</h2>
+    <p class="section-sub">Bukan daftar yang lengkap, cuma beberapa hal manis yang ingin Ade sampaikan.</p>
+    <div class="mini-grid">
+      <div class="mini"><div class="emoji">🧸</div><b>Nyaman</b>Ade senang bisa berbagi cerita sama Om.</div>
+      <div class="mini"><div class="emoji">🌷</div><b>Berarti</b>Om punya tempat spesial di cerita Ade.</div>
+      <div class="mini"><div class="emoji">☁️</div><b>Bahagia</b>Semoga hari Om selalu punya hal baik.</div>
+      <div class="mini"><div class="emoji">💌</div><b>Disayangi</b>Om pantas dihargai dan disayangi.</div>
+    </div>
+  </section>
+
+  <section class="content" style="padding-top:10px">
+    <h2 class="section-title">Satu pesan lagi...</h2>
+    <p class="section-sub">Ini bagian terakhir, janji deh. Ehehe. 🤏🏻</p>
+    <div class="read-card" style="text-align:center">
+      <div style="font-size:39px;margin-bottom:10px">🩷🤍🩷</div>
+      <p>Kalau Om lagi senang, Ade ikut senang. Kalau Om lagi capek, semoga Om bisa punya waktu untuk beristirahat. Ade ingin kita sama-sama merasa aman, nyaman, dan dihargai.</p>
+      <p><strong>Terima kasih sudah membaca sampai sini, Om Jowal!</strong></p>
+    </div>
+  </section>
+
+  <div class="finish">
+    <div style="font-size:48px;margin-bottom:15px">🤍</div>
+    <h2>Ade Sayang<br>Om Jowal</h2>
+    <p>Suratnya memang sederhana, tapi dibuat dengan penuh rasa sayang. Semoga Om suka, ya. Jangan lupa senyum! 🥺</p>
+    <button class="btn" onclick="finalSurprise()">KETUK KALAU SUKA 🩷</button>
+    <div id="finalMsg">YEAY! Satu peluk virtual penuh love buat Om. 🤍🩷</div>
+  </div>
+</main>
+
+<footer>MADE WITH ♡ BY ADE IQI · ESPECIALLY FOR OM JOWAL</footer>
+
+<script>
+let opened=false;
+const heartSymbols=["🤍","🩷","♡","💗","💕","✨"];
+
+function heartBurst(){
+  const layer=document.getElementById("heartCelebration");
+  for(let i=0;i<75;i++){
+    const h=document.createElement("span");
+    h.className="burst-heart";
+    h.textContent=heartSymbols[Math.floor(Math.random()*heartSymbols.length)];
+    h.style.setProperty("--x",(Math.random()*window.innerWidth-window.innerWidth/2)+"px");
+    h.style.setProperty("--y",-(180+Math.random()*window.innerHeight*.85)+"px");
+    h.style.setProperty("--s",(.65+Math.random()*1.5));
+    h.style.setProperty("--r",(Math.random()*100-50)+"deg");
+    h.style.animationDelay=(Math.random()*.55)+"s";
+    h.style.fontSize=(15+Math.random()*23)+"px";
+    layer.appendChild(h);
+    setTimeout(()=>h.remove(),3300);
+  }
+}
+function openLoveLetter(){
+  if(opened)return;
+  opened=true;
+  document.getElementById("envelope").classList.add("open");
+  document.getElementById("openBtn").textContent="SURAT TERBUKA 🤍";
+  heartBurst();
+  setTimeout(()=>{
+    document.getElementById("intro").style.display="none";
+    document.getElementById("main").classList.add("show");
+    window.scrollTo({top:0,behavior:"smooth"});
+    setInterval(makeFloatingHeart,850);
+  },950);
+}
+function makeFloatingHeart(){
+  const h=document.createElement("span");
+  h.className="float-heart";
+  h.textContent=heartSymbols[Math.floor(Math.random()*heartSymbols.length)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(12+Math.random()*15)+"px";
+  h.style.animationDuration=(7+Math.random()*6)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),14000);
+}
+function finalSurprise(){
+  document.getElementById("finalMsg").style.display="block";
+  heartBurst();
+}
+</script>
+</body>
+</html>
